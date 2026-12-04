@@ -52,6 +52,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .mnl span{display:block;width:max-content;margin:auto;padding:.16em .7em .2em;background:var(--ink);color:#ffcf3a;font:900 italic clamp(44px,10vw,132px)/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.05em;box-shadow:0 18px 40px #0003;animation:mnl 1.6s both}
 @keyframes mnl{0%{transform:translateX(-120vw) skewX(-12deg);animation-timing-function:cubic-bezier(.15,.9,.3,1)}22%{transform:translateX(0) skewX(-12deg);animation-timing-function:linear}72%{transform:translateX(4vw) skewX(-12deg);animation-timing-function:cubic-bezier(.6,0,.9,.4)}100%{transform:translateX(120vw) skewX(-12deg)}}
 @media(prefers-reduced-motion:reduce){.mnl span{animation:mnlf 1.6s both}@keyframes mnlf{0%,100%{opacity:0}15%,80%{opacity:1}}}
+#clr{display:none}
 #mic{--a:0;--r:0deg;cursor:grab;touch-action:none}
 .ghost.gmic{background:#ff3b30;color:#fff;border-radius:50%;width:64px;height:64px;margin:-32px 0 0 -32px}
 .ghost.gmic svg{width:46%;height:46%}
@@ -75,9 +76,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .ghost{position:fixed;z-index:9;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:20px;background:var(--p);display:grid;place-items:center;pointer-events:none;box-shadow:0 10px 24px #0002}
 .ghost svg{width:62%;height:62%}
 @media(max-width:700px){
+#clr{display:grid;margin:0 auto}
 .top{gap:10px}
 .tempo input{width:88px}
-.stage{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr 1fr;width:min(100%,calc((100svh - 450px) * 1.65));aspect-ratio:1.65}
+.stage{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr 1fr;width:min(100%,calc((100svh - 500px) * 1.65));aspect-ratio:1.65}
 .card{grid-column:span 2}
 .card:nth-child(5){grid-column:2/span 2}
 .tray{grid-template-columns:repeat(5,minmax(0,58px))}
@@ -99,6 +101,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 <main class="stage" id="row"></main>
 <div class="mnl" id="mnl" aria-hidden="true"><span>MANOLITRO</span></div>
 <nav class="tray" id="tray"></nav>
+<button class="rb" id="clr" aria-label="Quitar todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
 </div>
 <script>
 {
@@ -212,6 +215,8 @@ mnl.addEventListener('animationend',()=>mnl.classList.remove('go'));
 function egg(){const full=byHand&&chars.every(c=>c.snd&&!c.wait&&audible(c))&&new Set(chars.map(c=>c.snd.c<0?4:c.snd.c)).size==CATS.length;
 if(!full){eggArmed=true;eggDue=false;return}if(eggArmed&&performance.now()-eggLast>40000){eggArmed=false;eggDue=true}
 if(eggDue&&bc%4==0){eggDue=false;eggLast=performance.now();mnl.classList.remove('go');void mnl.offsetWidth;mnl.classList.add('go')}}
+/* phone: one tap empties the stage */
+$('clr').onclick=()=>{chars.forEach((c,k)=>{if(c.snd)unassign(k)});row.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));byHand=false;save()};
 /* ---------- animation ---------- */
 /* pose: bust pinned 6 units below the card edge and overscaled, so squash, stretch and sway never show a gap */
 const BS=1.06,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let bc=0;
