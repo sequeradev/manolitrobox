@@ -79,10 +79,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 #clr{display:grid;margin:0 auto}
 .top{gap:10px}
 .tempo input{width:88px}
-.stage{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr 1fr;width:min(100%,calc((100svh - 500px) * 1.65));aspect-ratio:1.65}
+/* cards take the whole width and whatever height is left, so the busts grow on taller phones */
+.stage{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr 1fr;width:100%;aspect-ratio:auto;height:clamp(190px,calc(100svh - 412px),calc((100vw - 32px) / 1.25));gap:8px}
 .card{grid-column:span 2}
 .card:nth-child(5){grid-column:2/span 2}
-.tray{grid-template-columns:repeat(5,minmax(0,58px))}
+.tray{grid-template-columns:repeat(5,minmax(0,50px));gap:8px}
+.tile{border-radius:14px}
+#clr{width:44px;height:44px}
 .bar{left:5px;right:5px;bottom:5px;transform:none;padding:2px;gap:0;border-radius:10px}
 .card.on.sel .bar{display:flex}
 .bar button{flex:1 1 0;width:auto;height:28px;border-radius:8px}
