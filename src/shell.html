@@ -191,8 +191,8 @@ $('play').onclick=()=>playing?stop():play();
 $('bpm').oninput=e=>{const old=sd();bpm=+e.target.value;$('bpv').textContent=bpm;if(A){DL.delayTime.setTargetAtTime(sd()*3,A.currentTime,.05);if(playing)nt=Math.max(A.currentTime+.02,nt-old+sd())}save()};
 $('rnd').onclick=()=>{const pick=CATS.map((_,ci)=>{const o=S.filter(s=>s.c==ci);return o[Math.floor(Math.random()*o.length)].id});const rest=S.filter(s=>!s.mine&&!pick.includes(s.id)).sort(()=>Math.random()-.5).slice(0,2).map(s=>s.id);
 const all=[...pick,...rest].sort(()=>Math.random()-.5);solo=null;all.forEach((id,k)=>assign(k,id));byHand=false;
-/* lucky shuffle: about one in fifteen turns somebody to gold */
-if(Math.random()<1/15){chars[Math.floor(Math.random()*NC)].gold=true;goldDue=true;ui()}};
+/* lucky shuffle: about one in ten turns somebody to gold */
+if(Math.random()<1/10){chars[Math.floor(Math.random()*NC)].gold=true;goldDue=true;ui()}};
 /* ---------- your voice: the mic counts one bar, records the next in time with the loop, and hands it to a character ---------- */
 const VOX=[6,17,18,19],mic=$('mic');let rec=null,vozN=0;
 function voice(buf,k,barT){const d=buf.getChannelData(0);let pk=0;for(let j=0;j<d.length;j++)pk=Math.max(pk,Math.abs(d[j]));if(pk<.02)return false;
